@@ -28,6 +28,8 @@ export type SiteSettings = {
   cofeprisCode: string | null; // COFEPRIS advertising notice key, shown in the footer
 };
 
+export type CaseImage = ImageRef & { caption: string };
+
 export type Specialty = {
   slug: string;
   number: string; // "01".."11", display order
@@ -38,7 +40,8 @@ export type Specialty = {
   headline: string; // page H1, phrased for local search: "Endodoncia en León"
   whenToVisit: string[];
   treatments: string[];
-  image: ImageRef;
+  image: ImageRef; // cover: page hero, cards and social previews
+  caseImage: CaseImage | null; // optional photo inside the page, shown uncropped
   seoTitle: string;
   seoDescription: string;
 };

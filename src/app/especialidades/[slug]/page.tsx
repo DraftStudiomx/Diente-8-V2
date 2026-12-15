@@ -132,6 +132,18 @@ export default async function SpecialtyPage({ params }: { params: Promise<Params
             <p className="sp-where">{where}</p>
           </div>
         </div>
+        {s.caseImage && (
+          <figure className="wrap sp-case" data-reveal="ink">
+            <Image
+              src={s.caseImage.src}
+              alt={s.caseImage.alt}
+              width={s.caseImage.width}
+              height={s.caseImage.height}
+              sizes="(max-width: 900px) 100vw, 560px"
+            />
+            {s.caseImage.caption && <figcaption>{s.caseImage.caption}</figcaption>}
+          </figure>
+        )}
       </section>
 
       {team.length > 0 && (

@@ -52,7 +52,7 @@ const CONTENT_QUERY = defineQuery(`{
   "specialties": *[_type == "specialty" && defined(slug.current)] | order(number asc){
     "slug": slug.current, number, name, category, teaser, summary, headline,
     "whenToVisit": coalesce(whenToVisit, []), "treatments": coalesce(treatments, []),
-    ${img('image')}, seoTitle, seoDescription
+    ${img('image')}, "caseImage": caseImage{ "src": asset->url, "alt": coalesce(alt, ""), "caption": coalesce(caption, ""), "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height }, seoTitle, seoDescription
   },
   "branches": *[_type == "branch"] | order(order asc){
     "slug": slug.current, name, fullName, "addressLines": coalesce(addressLines, []), streetAddress, postalCode, mapUrl, mapName, phone,
@@ -128,6 +128,7 @@ async function fetchFromSanity(): Promise<SiteContent | null> {
       .filter((x) => hasImage(x.image))
       .map((x) => ({
         ...x,
+        caseImage: hasImage(x.caseImage) ? x.caseImage : null,
         seoTitle: x.seoTitle || x.headline,
         seoDescription: x.seoDescription || x.summary,
       })),

@@ -110,7 +110,24 @@ export const specialty = defineType({
     defineField({ name: 'summary', title: 'Descripción', type: 'text', rows: 3, validation: (r) => r.required() }),
     defineField({ name: 'whenToVisit', title: '¿Cuándo acudir?', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
     defineField({ name: 'treatments', title: 'Qué tratamos', type: 'array', of: [defineArrayMember({ type: 'string' })] }),
-    imageWithAlt('image', 'Foto'),
+    imageWithAlt('image', 'Foto de portada'),
+    defineField({
+      name: 'caseImage',
+      title: 'Foto dentro de la página (opcional)',
+      type: 'image',
+      description: 'Se muestra completa, sin recortes. Ideal para un antes y después. Publica solo casos con permiso del paciente.',
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Texto alternativo',
+          type: 'string',
+          description: 'Describe la imagen para lectores de pantalla y Google.',
+          validation: (r) =>
+            r.custom((alt, ctx) => ((ctx.parent as { asset?: unknown } | undefined)?.asset && !alt ? 'Describe la imagen' : true)),
+        }),
+        defineField({ name: 'caption', title: 'Texto junto a la foto', type: 'string' }),
+      ],
+    }),
     defineField({ name: 'seoTitle', title: 'Título para Google', type: 'string' }),
     defineField({ name: 'seoDescription', title: 'Descripción para Google', type: 'text', rows: 3, validation: (r) => r.max(300) }),
   ],

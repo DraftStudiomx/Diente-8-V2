@@ -1,7 +1,7 @@
 // Local copy of all site content, ported from the static HTML site.
 // Used until Sanity is connected, and as a fallback if Sanity is unreachable.
 import { localCopy } from './copy.ts';
-import type { Branch, Doctor, Faq, ImageRef, Insurer, SiteContent, SiteSettings, Specialty } from './types';
+import type { Branch, CaseImage, Doctor, Faq, ImageRef, Insurer, SiteContent, SiteSettings, Specialty } from './types';
 
 const photo = (file: string, alt: string): ImageRef => ({ src: `/assets/content/${file}`, alt, width: 1600, height: 1200 });
 
@@ -153,12 +153,40 @@ const DETAILS: Record<string, { headline: string; whenToVisit: string[]; treatme
   },
 };
 
+// Cover photo per specialty (public/assets/content/especialidades/<slug>.jpg): what each one shows, for screen readers and Google.
+const COVER_ALT: Record<string, string> = {
+  'odontologia-general': 'Paciente en el sillón dental durante una revisión en Diente8',
+  endodoncia: 'Endodoncista y asistente atendiendo a un paciente en Diente8',
+  periodoncia: 'Sonda periodontal midiendo la encía junto a un diente',
+  'odontologia-estetica': 'Perfil de una mujer con sonrisa blanca y alineada',
+  'protesis-e-implantologia': 'Prótesis dental removible sostenida con guantes negros',
+  'protesis-maxilofacial': 'Especialista pintando a mano los detalles de una prótesis dental',
+  'cirugia-maxilofacial': 'Cirujano con lámpara frontal operando a un paciente',
+  'patologia-bucal': 'Especialista analizando una muestra en el microscopio',
+  anestesiologia: 'Paciente con sedación y monitoreo durante un tratamiento dental en Diente8',
+  ortodoncia: 'Modelos dentales con alineador transparente y con brackets metálicos',
+  odontopediatria: 'Odontopediatras formando un corazón con las manos frente a un techo con dibujos infantiles',
+};
+
+const caseImage = (slug: string, size: number, alt: string, caption: string): CaseImage => ({
+  src: `/assets/content/especialidades/${slug}-caso.jpg`,
+  alt,
+  width: size,
+  height: size,
+  caption,
+});
+const CASES: Record<string, CaseImage> = {
+  'odontologia-estetica': caseImage('odontologia-estetica', 1024, 'Antes y después de la sonrisa de una paciente de odontología estética', 'Antes y después de un tratamiento de odontología estética.'),
+  'protesis-maxilofacial': caseImage('protesis-maxilofacial', 1024, 'Antes y después de un paciente con prótesis ocular', 'Antes y después de un paciente de prótesis maxilofacial.'),
+  ortodoncia: caseImage('ortodoncia', 928, 'Antes, con brackets y dientes desalineados, y después, con los dientes alineados', 'Antes y después de un tratamiento de ortodoncia del Dr. David Ortiz.'),
+  'patologia-bucal': caseImage('patologia-bucal', 641, 'Acercamiento de una lesión rojiza en el costado de la lengua', 'Una lesión en la lengua que no sana necesita valoración.'),
+};
+
 const sp = (
   number: string,
   slug: string,
   name: string,
   category: string,
-  file: string,
   teaser: string,
   summary: string,
 ): Specialty => {
@@ -173,44 +201,45 @@ const sp = (
     headline: d.headline,
     whenToVisit: d.whenToVisit,
     treatments: d.treatments,
-    image: photo(file, `${name} en Diente8, León`),
+    image: photo(`especialidades/${slug}.jpg`, COVER_ALT[slug]),
+    caseImage: CASES[slug] ?? null,
     seoTitle: d.headline,
     seoDescription: `${summary.replace(/\.$/, '')}. ${d.headline}, Guanajuato: Diente8 Panorama y La Martinica.`,
   };
 };
 
 export const specialties: Specialty[] = [
-  sp('01', 'odontologia-general', 'Odontología general', 'Restauradora', 'panorama-atencion.jpg',
+  sp('01', 'odontologia-general', 'Odontología general', 'Restauradora',
     'Limpiezas, revisión de rutina y la puerta de entrada al especialista correcto.',
     'El punto de partida: limpiezas, revisión de rutina y curación de caries con resinas — y la puerta de entrada al especialista correcto cuando hace falta.'),
-  sp('02', 'endodoncia', 'Endodoncia', 'Restauradora', 'martinica-instrumental.jpg',
+  sp('02', 'endodoncia', 'Endodoncia', 'Restauradora',
     'Tratamiento de conducto para salvar piezas dañadas.',
     'Tratamiento de conducto para salvar piezas infectadas o dañadas gravemente, con técnica moderna enfocada en aliviar el dolor.'),
-  sp('03', 'periodoncia', 'Periodoncia', 'Restauradora', 'panorama-consultorio.jpg',
+  sp('03', 'periodoncia', 'Periodoncia', 'Restauradora',
     'Encías sanas y tejidos de soporte firmes.',
     'Diagnóstico, prevención y tratamiento de las enfermedades de encías y tejidos de soporte, como la gingivitis y la periodontitis.'),
-  sp('04', 'odontologia-estetica', 'Odontología estética', 'Estética y prótesis', 'martinica-consultorio.jpg',
+  sp('04', 'odontologia-estetica', 'Odontología estética', 'Estética y prótesis',
     'Blanqueamiento, coronas y diseño de sonrisa.',
     'Blanqueamiento, coronas y diseño de sonrisa, enfocados en mejorar la apariencia de tu sonrisa sin sacrificar la salud del diente.'),
-  sp('05', 'protesis-e-implantologia', 'Prótesis e implantología', 'Estética y prótesis', 'martinica-pantalla-rx.jpg',
+  sp('05', 'protesis-e-implantologia', 'Prótesis e implantología', 'Estética y prótesis',
     'Implantes, coronas, puentes y prótesis fijas o removibles.',
     'Sustitución de dientes perdidos o dañados con implantes, coronas, puentes y prótesis fijas o removibles.'),
-  sp('06', 'protesis-maxilofacial', 'Prótesis maxilofacial', 'Estética y prótesis', 'panorama-recepcion.jpg',
+  sp('06', 'protesis-maxilofacial', 'Prótesis maxilofacial', 'Estética y prótesis',
     'Rehabilitación estética y funcional del rostro y la boca.',
     'Rehabilitación estética y funcional de estructuras perdidas por defectos congénitos, traumatismos o cirugías oncológicas.'),
-  sp('07', 'cirugia-maxilofacial', 'Cirugía maxilofacial', 'Cirugía y diagnóstico', 'panorama-letrero.jpg',
+  sp('07', 'cirugia-maxilofacial', 'Cirugía maxilofacial', 'Cirugía y diagnóstico',
     'Terceros molares, traumatismos y corrección de la mordida.',
     'Extracción de terceros molares, traumatismos faciales, corrección de la mordida y reconstrucción ósea.'),
-  sp('08', 'patologia-bucal', 'Patología bucal', 'Cirugía y diagnóstico', 'martinica-instrumental.jpg',
+  sp('08', 'patologia-bucal', 'Patología bucal', 'Cirugía y diagnóstico',
     'Diagnóstico de lesiones y alteraciones de la boca.',
     'Diagnóstico de enfermedades, lesiones, tumores o alteraciones que afectan los tejidos de la boca y zonas maxilofaciales.'),
-  sp('09', 'anestesiologia', 'Anestesiólogo (en odontología)', 'Cirugía y diagnóstico', 'panorama-consultorio.jpg',
+  sp('09', 'anestesiologia', 'Anestesiólogo (en odontología)', 'Cirugía y diagnóstico',
     'Sedación consciente y anestesia general.',
     'Sedación consciente o anestesia general para procedimientos complejos, o para pacientes con necesidades especiales.'),
-  sp('10', 'ortodoncia', 'Ortodoncia', 'Ortodoncia y niños', 'panorama-atencion.jpg',
+  sp('10', 'ortodoncia', 'Ortodoncia', 'Ortodoncia y niños',
     'Brackets, alineadores invisibles y retenedores.',
     'Corrección de la mala posición de los dientes y la mordida con brackets, alineadores invisibles y retenedores.'),
-  sp('11', 'odontopediatria', 'Odontopediatría', 'Ortodoncia y niños', 'martinica-area-infantil.jpg',
+  sp('11', 'odontopediatria', 'Odontopediatría', 'Ortodoncia y niños',
     'Atención integral para bebés, niños y adolescentes.',
     'Atención integral para bebés, niños y adolescentes, enfocada en la prevención y en perderle el miedo al dentista desde pequeños.'),
 ];

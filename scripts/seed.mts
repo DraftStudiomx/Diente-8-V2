@@ -59,6 +59,7 @@ async function main() {
       whenToVisit: s.whenToVisit,
       treatments: s.treatments,
       image: await image(s.image),
+      ...(s.caseImage && { caseImage: { ...(await image(s.caseImage)), caption: s.caseImage.caption } }),
       seoTitle: s.seoTitle,
       seoDescription: s.seoDescription,
     });
