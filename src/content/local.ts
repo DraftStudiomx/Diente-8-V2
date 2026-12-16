@@ -20,12 +20,8 @@ export const settings: SiteSettings = {
   years: 19,
   patients: 2000,
   patientsLabel: 'pacientes registrados desde 2025',
-  legalName: null,
-  legalAddress: null,
-  sanitaryName: null,
-  sanitaryLicense: null,
-  sanitaryInstitution: null,
-  cofeprisCode: null,
+  legalName: 'Paola Campos Ibarra',
+  legalAddress: 'Calle San Sebastián 324, La Martinica, C.P. 37500, León, Guanajuato',
 };
 
 // Detail-page copy per specialty: H1 for local search, signs that it's time to visit, and what's treated.
@@ -265,6 +261,10 @@ export const branches: Branch[] = [
     openingHours: ['Mo-Fr 10:00-14:00', 'Mo-Fr 16:00-20:00', 'Sa 09:00-15:00'],
     photo: photo('panorama-fachada.jpg', 'Fachada de Diente8 Panorama en León'),
     note: 'Ortodoncia · Odontología estética · Cirugía maxilofacial, entre otras especialidades.',
+    sanitaryName: 'Dr. Fernando Tenorio Rocha',
+    sanitaryInstitution: 'Universidad Nacional Autónoma de México',
+    sanitaryLicense: '3159737',
+    cofeprisCode: null,
   },
   {
     slug: 'martinica',
@@ -283,6 +283,10 @@ export const branches: Branch[] = [
     openingHours: ['Mo-Fr 10:00-14:00', 'Mo-Fr 16:00-20:00', 'Sa 09:00-15:00'],
     photo: photo('martinica-fachada.jpg', 'Fachada de Diente8 La Martinica en León'),
     note: 'Ortodoncia · Odontología estética · Cirugía maxilofacial, entre otras especialidades.',
+    sanitaryName: 'Dra. Paola Campos Ibarra',
+    sanitaryInstitution: 'Universidad Nacional Autónoma de México',
+    sanitaryLicense: '3705024',
+    cofeprisCode: null,
   },
 ];
 
@@ -290,6 +294,24 @@ export const branches: Branch[] = [
 const BIOS: Record<string, string> = {
   'fernando-tenorio':
     'Cirujano Dentista especialista en Patología Bucal, con Maestría y Doctorado en Ciencias. Es profesor-investigador de la UNAM, Campus León, y miembro del Sistema Nacional de Investigadores (nivel I), con artículos y capítulos de libro publicados. En Diente8 diagnostica y da seguimiento a lesiones de la boca, en coordinación con el resto del equipo.',
+};
+
+// Cédulas as provided by the clinic: [profesional, especialidad].
+const LICENSES: Record<string, [string, string?]> = {
+  'paola-campos': ['3705024', '10138776'],
+  'mireya-ruiz': ['7439473', '8567721'],
+  'carla-leon': ['11693812'],
+  'ana-guevara': ['12836361'],
+  'alejandro-ito': ['1664010'],
+  'liliana-salome': ['6711191', '13099316'],
+  'edgar-zavala': ['10218973', '12606620'],
+  'alberto-flores': ['1725843', '0021793'],
+  'fernando-tenorio': ['3159737', '15826058'],
+  'christian-sepulveda': ['09625795', '10855475'],
+  'mariana-carrillo': ['10366371', '13786915'],
+  'david-ortiz': ['3604554', '7130597'],
+  'carolina-ramirez': ['10218960'],
+  'francisco-palacios': ['6919691', '10922438'],
 };
 
 const dr = (
@@ -312,6 +334,8 @@ const dr = (
   photo: { src: `/assets/equipo/${slug}.webp`, alt: `${title} ${name}, ${specialtyLabel}`, width: 320, height: 320 },
   featured: slug === 'fernando-tenorio',
   bio: BIOS[slug] ?? null,
+  license: LICENSES[slug]?.[0] ?? null,
+  specialtyLicense: LICENSES[slug]?.[1] ?? null,
   stripOrder,
 });
 
@@ -319,10 +343,10 @@ const dr = (
 export const doctors: Doctor[] = [
   dr(5, 'jocelyn-moreno', 'Dra.', 'Jocelyn Moreno Ramírez', 'Jocelyn Moreno', 'Odontología general', ['odontologia-general']),
   dr(6, 'paola-campos', 'Dra.', 'Paola Campos Ibarra', 'Paola Campos', 'Endodoncia', ['endodoncia']),
-  dr(4, 'mireya-ruiz', 'Dra.', 'Mireya Ruiz Santos', 'Mireya Ruiz', 'Periodoncia e implantología', ['periodoncia', 'protesis-e-implantologia']),
-  dr(1, 'carla-leon', 'Dra.', 'Carla León López', 'Carla León', 'Odontología estética', ['odontologia-estetica'], 'martinica'),
-  dr(2, 'ana-guevara', 'Dra.', 'Ana Guevara Vázquez', 'Ana Guevara', 'Odontología estética', ['odontologia-estetica'], 'panorama'),
-  dr(3, 'alejandro-ito', 'Dr.', 'Alejandro Ito Tsuchiya', 'Alejandro Ito', 'Prótesis e implantología', ['protesis-e-implantologia']),
+  dr(4, 'mireya-ruiz', 'Dra.', 'Mireya Ruiz Santos', 'Mireya Ruiz', 'Periodoncia · Práctica en implantología', ['periodoncia', 'protesis-e-implantologia']),
+  dr(1, 'carla-leon', 'Dra.', 'Carla León López', 'Carla León', 'Cirujana dentista · Práctica en odontología estética', ['odontologia-estetica'], 'martinica'),
+  dr(2, 'ana-guevara', 'Dra.', 'Ana Guevara Vázquez', 'Ana Guevara', 'Cirujana dentista · Práctica en odontología estética', ['odontologia-estetica'], 'panorama'),
+  dr(3, 'alejandro-ito', 'Dr.', 'Alejandro Ito Tsuchiya', 'Alejandro Ito', 'Cirujano dentista · Práctica en prótesis e implantología', ['protesis-e-implantologia']),
   dr(8, 'liliana-salome', 'Dra.', 'Liliana Salomé Díaz', 'Liliana Salomé', 'Prótesis maxilofacial', ['protesis-maxilofacial']),
   dr(14, 'edgar-zavala', 'Dr.', 'Edgar Zavala Alvarado', 'Edgar Zavala', 'Cirugía maxilofacial', ['cirugia-maxilofacial']),
   dr(13, 'alberto-flores', 'Dr.', 'Alberto Flores Longoria', 'Alberto Flores Longoria', 'Cirugía maxilofacial', ['cirugia-maxilofacial']),
@@ -330,8 +354,8 @@ export const doctors: Doctor[] = [
   dr(15, 'christian-sepulveda', 'Dr.', 'Christian Sepúlveda Herrera', 'Christián Sepúlveda', 'Médico anestesiólogo', ['anestesiologia']),
   dr(10, 'mariana-carrillo', 'Dra.', 'Mariana Carrillo Hernández', 'Mariana Carrillo', 'Ortodoncia', ['ortodoncia']),
   dr(9, 'david-ortiz', 'Dr.', 'José David Ortiz Sánchez', 'David Ortiz', 'Ortodoncia', ['ortodoncia']),
-  dr(12, 'carolina-ramirez', 'Dra.', 'Carolina Ramírez Ramírez', 'Carolina Ramírez', 'Odontopediatría', ['odontopediatria'], 'panorama'),
-  dr(11, 'francisco-palacios', 'Dr.', 'Francisco Palacios', 'Francisco Palacios', 'Odontopediatría', ['odontopediatria'], 'martinica'),
+  dr(12, 'carolina-ramirez', 'Dra.', 'Carolina Ramírez Ramírez', 'Carolina Ramírez', 'Cirujana dentista · Práctica en odontopediatría', ['odontopediatria'], 'panorama'),
+  dr(11, 'francisco-palacios', 'Dr.', 'Francisco Palacios Cervantes', 'Francisco Palacios', 'Odontopediatría', ['odontopediatria'], 'martinica'),
 ];
 
 export const insurers: Insurer[] = [

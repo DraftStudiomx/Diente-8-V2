@@ -99,6 +99,18 @@ export function Hours({ label, hours, light = false }: { label: string; hours: B
   );
 }
 
+// Cédula numbers (stacked on team cards, inline on the featured block); nothing when the clinic hasn't provided the numbers.
+export function Licenses({ doctor }: { doctor: Doctor }) {
+  const parts = [doctor.license && `Céd. Prof. ${doctor.license}`, doctor.specialtyLicense && `Céd. Esp. ${doctor.specialtyLicense}`].filter((p) => p !== null && p !== '');
+  return parts.length > 0 ? (
+    <p className="doc-license">
+      {parts.map((p) => (
+        <span key={p}>{p} </span>
+      ))}
+    </p>
+  ) : null;
+}
+
 // Highlighted specialist (the "Destacado" switch in the Studio): photo, bio and a link to their specialty.
 // `compact` (home page) clamps the bio to a few lines.
 export function FeaturedDoctor({
@@ -123,6 +135,7 @@ export function FeaturedDoctor({
         <h3>
           {doctor.title} {doctor.name}
         </h3>
+        <Licenses doctor={doctor} />
         <p className="featured-bio">{bio}</p>
         {specialty && linkLabel && (
           <Link href={specialtyHref(specialty.slug)} className="link-arrow">
@@ -136,16 +149,12 @@ export function FeaturedDoctor({
 
 export function TeamFigure({ doctors }: { doctors: Doctor[] }) {
   const strip = [...doctors].sort((a, b) => a.stripOrder - b.stripOrder);
-  const alt = stegaClean(
-    'Equipo de especialistas de Diente8: ' + strip.map((d) => `${d.title} ${d.shortName} (${d.specialtyLabel.toLowerCase()})`).join(', ') + '.',
-  );
   return (
     <figure data-reveal="ink" style={{ margin: '0 0 clamp(36px, 4vw, 48px)' }}>
-      <Image className="team-full" src="/assets/equipo/plantilla-especialistas-diente8.webp" alt={alt} width={1600} height={908} sizes="(max-width: 1240px) 100vw, 1240px" />
-      <ul className="team-strip" aria-label="Especialistas de Diente8">
+      <ul className="team-strip" aria-label="Equipo de Diente8">
         {strip.map((d) => (
           <li key={d.slug}>
-            <Image src={d.photo.src} alt="" width={104} height={104} />
+            <Image src={d.photo.src} alt="" width={132} height={132} />
             <b>
               {d.title} {d.shortName}
             </b>

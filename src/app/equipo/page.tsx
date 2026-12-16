@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { CtaBand, Footer } from '@/components/Footer';
-import { FeaturedDoctor, SectionHead } from '@/components/sections';
+import { FeaturedDoctor, Licenses, SectionHead } from '@/components/sections';
 import { fill } from '@/components/text';
 import { getContent, whatsappHref } from '@/lib/content';
 
 const description =
-  'Conoce a los 15 especialistas de Diente8 en León, Guanajuato: ortodoncia, odontopediatría, implantología, cirugía maxilofacial, endodoncia y más, repartidos entre Panorama y La Martinica.';
+  'Conoce a los 15 profesionales de Diente8 en León, Guanajuato: ortodoncia, odontopediatría, implantología, cirugía maxilofacial, endodoncia y más, repartidos entre Panorama y La Martinica.';
 
 export const metadata: Metadata = {
   title: 'Equipo',
@@ -41,6 +41,7 @@ export default async function TeamPage() {
                     {d.title} {d.name}
                   </h3>
                   <p>{d.specialtyLabel}</p>
+                  <Licenses doctor={d} />
                   {d.branch && <p className="doc-branch">{branchName(d.branch)}</p>}
                 </div>
               </div>

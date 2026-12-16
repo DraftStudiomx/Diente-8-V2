@@ -82,6 +82,10 @@ async function main() {
       openingHours: b.openingHours,
       photo: await image(b.photo),
       note: b.note,
+      sanitaryName: b.sanitaryName ?? undefined,
+      sanitaryInstitution: b.sanitaryInstitution ?? undefined,
+      sanitaryLicense: b.sanitaryLicense ?? undefined,
+      cofeprisCode: b.cofeprisCode ?? undefined,
       order: i + 1,
     });
   }
@@ -101,6 +105,8 @@ async function main() {
       photo: await image(d.photo),
       featured: d.featured,
       bio: d.bio ?? undefined,
+      license: d.license ?? undefined,
+      specialtyLicense: d.specialtyLicense ?? undefined,
       order: i + 1,
       stripOrder: d.stripOrder,
     });
@@ -124,6 +130,8 @@ async function main() {
     whatsappMessage: settings.whatsappMessage,
     phone: settings.phone ?? undefined,
     email: settings.email ?? undefined,
+    legalName: settings.legalName ?? undefined,
+    legalAddress: settings.legalAddress ?? undefined,
     instagram: settings.instagram,
     facebook: settings.facebook,
     years: settings.years,

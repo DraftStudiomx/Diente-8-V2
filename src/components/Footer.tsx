@@ -32,7 +32,9 @@ export function CtaBand({ whatsapp, copy }: { whatsapp: string; copy: SiteCopy }
 }
 
 export async function Footer({ big = false, whatsapp, copy }: { big?: boolean; whatsapp: string; copy: SiteCopy }) {
-  const { settings } = await getContent();
+  const { branches } = await getContent();
+  const sanitary = branches.filter((b) => b.sanitaryName); // each branch has its own, per its COFEPRIS notice
+  const codes = branches.filter((b) => b.cofeprisCode);
   return (
     <footer className="footer">
       {big && (
@@ -64,19 +66,20 @@ export async function Footer({ big = false, whatsapp, copy }: { big?: boolean; w
               Aviso de privacidad
             </Link>
           </p>
-          {settings.sanitaryName && (
-            <p className="footer-copy footer-sanitary">
-              Responsable sanitario:{' '}
-              {[settings.sanitaryName, settings.sanitaryInstitution, settings.sanitaryLicense && `Cédula N° ${settings.sanitaryLicense}`]
-                .filter(Boolean)
-                .join(' / ')}
-              {settings.cofeprisCode && (
-                <>
-                  <br />
-                  Clave de autorización COFEPRIS: {settings.cofeprisCode}
-                </>
-              )}
-            </p>
+          {(sanitary.length > 0 || codes.length > 0) && (
+            <div className="footer-copy footer-sanitary">
+              {sanitary.map((b) => (
+                <p key={b.slug}>
+                  Responsable sanitario {b.name}:{' '}
+                  {[b.sanitaryName, b.sanitaryInstitution, b.sanitaryLicense && `Cédula N° ${b.sanitaryLicense}`].filter(Boolean).join(' / ')}
+                </p>
+              ))}
+              {codes.map((b) => (
+                <p key={b.slug}>
+                  Aviso de publicidad COFEPRIS {b.name}: {b.cofeprisCode}
+                </p>
+              ))}
+            </div>
           )}
         </div>
       </div>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { stegaClean } from 'next-sanity';
 import { notFound } from 'next/navigation';
 import { CtaBand, Footer } from '@/components/Footer';
-import { FeaturedDoctor, SpecialtyCard } from '@/components/sections';
+import { FeaturedDoctor, Licenses, SpecialtyCard } from '@/components/sections';
 import { fill } from '@/components/text';
 import { getContent, whatsappHref } from '@/lib/content';
 import { specialtyHref } from '@/lib/links';
@@ -166,6 +166,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<Params
                         {d.title} {d.name}
                       </h3>
                       <p>{d.specialtyLabel}</p>
+                      <Licenses doctor={d} />
                       {d.branch && <p className="doc-branch">{branchName(d.branch)}</p>}
                     </div>
                   </div>

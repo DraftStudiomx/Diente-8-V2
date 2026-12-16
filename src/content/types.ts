@@ -22,10 +22,6 @@ export type SiteSettings = {
   patientsLabel: string;
   legalName: string | null; // person or company responsible for the data (privacy notice)
   legalAddress: string | null; // address for notices (privacy notice); falls back to the branch addresses
-  sanitaryName: string | null; // "responsable sanitario", shown in the footer
-  sanitaryLicense: string | null; // their cédula profesional
-  sanitaryInstitution: string | null; // institution that issued their degree, e.g. UNAM
-  cofeprisCode: string | null; // COFEPRIS advertising notice key, shown in the footer
 };
 
 export type CaseImage = ImageRef & { caption: string };
@@ -60,6 +56,11 @@ export type Branch = {
   openingHours: string[]; // schema.org format for Google, e.g. "Mo-Fr 10:00-14:00"
   photo: ImageRef;
   note: string;
+  // "Responsable sanitario" on the branch's COFEPRIS operating notice, shown in the footer.
+  sanitaryName: string | null;
+  sanitaryInstitution: string | null; // institution that issued their degree, e.g. UNAM
+  sanitaryLicense: string | null; // their cédula profesional
+  cofeprisCode: string | null; // COFEPRIS advertising notice key of this branch, shown in the footer
 };
 
 export type OpeningHours = { days: string; time: string };
@@ -75,6 +76,8 @@ export type Doctor = {
   photo: ImageRef;
   featured: boolean;
   bio: string | null;
+  license: string | null; // cédula profesional
+  specialtyLicense: string | null; // cédula de especialidad
   stripOrder: number; // position on the official team template (home page)
 };
 
