@@ -106,7 +106,9 @@ async function main() {
       featured: d.featured,
       bio: d.bio ?? undefined,
       license: d.license ?? undefined,
+      licenseInstitution: d.licenseInstitution ?? undefined,
       specialtyLicense: d.specialtyLicense ?? undefined,
+      specialtyInstitution: d.specialtyInstitution ?? undefined,
       order: i + 1,
       stripOrder: d.stripOrder,
     });

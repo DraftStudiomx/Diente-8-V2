@@ -99,9 +99,14 @@ export function Hours({ label, hours, light = false }: { label: string; hours: B
   );
 }
 
-// Cédula numbers (stacked on team cards, inline on the featured block); nothing when the clinic hasn't provided the numbers.
+// Issuing institution and cédula numbers (stacked on team cards, inline on the featured block); nothing when the clinic hasn't provided the numbers.
 export function Licenses({ doctor }: { doctor: Doctor }) {
-  const parts = [doctor.license && `Céd. Prof. ${doctor.license}`, doctor.specialtyLicense && `Céd. Esp. ${doctor.specialtyLicense}`].filter((p) => p !== null && p !== '');
+  const line = (label: string, number: string | null, institution: string | null) =>
+    number ? [institution, `${label} ${number}`.replaceAll(' ', '\u00a0')].filter(Boolean).join(' · ') : null;
+  const parts = [
+    line('Céd. Prof.', doctor.license, doctor.licenseInstitution),
+    line('Céd. Esp.', doctor.specialtyLicense, doctor.specialtyInstitution),
+  ].filter((p) => p !== null);
   return parts.length > 0 ? (
     <p className="doc-license">
       {parts.map((p) => (

@@ -5,15 +5,18 @@ import { FeaturedDoctor, Licenses, SectionHead } from '@/components/sections';
 import { fill } from '@/components/text';
 import { getContent, whatsappHref } from '@/lib/content';
 
-const description =
-  'Conoce a los 15 profesionales de Diente8 en León, Guanajuato: ortodoncia, odontopediatría, implantología, cirugía maxilofacial, endodoncia y más, repartidos entre Panorama y La Martinica.';
+const describe = (count: number) =>
+  `Conoce a los ${count} profesionales de Diente8 en León, Guanajuato: ortodoncia, odontopediatría, implantología, cirugía maxilofacial, endodoncia y más, repartidos entre Panorama y La Martinica.`;
 
-export const metadata: Metadata = {
-  title: 'Equipo',
-  description,
-  alternates: { canonical: '/equipo' },
-  openGraph: { title: 'Equipo · Diente8 Clínica Dental', description, url: '/equipo' },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const description = describe((await getContent()).doctors.length);
+  return {
+    title: 'Equipo',
+    description,
+    alternates: { canonical: '/equipo' },
+    openGraph: { title: 'Equipo · Diente8 Clínica Dental', description, url: '/equipo' },
+  };
+}
 
 export default async function TeamPage() {
   const { settings, doctors, branches, specialties, copy } = await getContent();

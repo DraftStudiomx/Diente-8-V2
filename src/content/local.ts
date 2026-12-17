@@ -314,6 +314,15 @@ const LICENSES: Record<string, [string, string?]> = {
   'francisco-palacios': ['6919691', '10922438'],
 };
 
+// Issuing institutions per the SEP public registry (checked 2026-12-17): [profesional, especialidad]. UNAM unless listed.
+const INSTITUTIONS: Record<string, [string, string?]> = {
+  'mireya-ruiz': ['Universidad De La Salle Bajío', 'Universidad Quetzalcóatl'],
+  'edgar-zavala': ['UNAM', 'Universidad Veracruzana'],
+  'alberto-flores': ['UNAM', 'Sector Salud'],
+  'christian-sepulveda': ['Universidad Michoacana de San Nicolás de Hidalgo', 'Universidad de Guadalajara'],
+};
+const institution = (slug: string, i: 0 | 1) => (LICENSES[slug]?.[i] ? (INSTITUTIONS[slug]?.[i] ?? 'UNAM') : null);
+
 const dr = (
   stripOrder: number,
   slug: string,
@@ -335,21 +344,22 @@ const dr = (
   featured: slug === 'fernando-tenorio',
   bio: BIOS[slug] ?? null,
   license: LICENSES[slug]?.[0] ?? null,
+  licenseInstitution: institution(slug, 0),
   specialtyLicense: LICENSES[slug]?.[1] ?? null,
+  specialtyInstitution: institution(slug, 1),
   stripOrder,
 });
 
 // Order of the team page.
 export const doctors: Doctor[] = [
-  dr(5, 'jocelyn-moreno', 'Dra.', 'Jocelyn Moreno Ramírez', 'Jocelyn Moreno', 'Odontología general', ['odontologia-general']),
   dr(6, 'paola-campos', 'Dra.', 'Paola Campos Ibarra', 'Paola Campos', 'Endodoncia', ['endodoncia']),
-  dr(4, 'mireya-ruiz', 'Dra.', 'Mireya Ruiz Santos', 'Mireya Ruiz', 'Periodoncia · Práctica en implantología', ['periodoncia', 'protesis-e-implantologia']),
+  dr(4, 'mireya-ruiz', 'Dra.', 'Mireya Ruiz Santos', 'Mireya Ruiz', 'Periodoncia', ['periodoncia']),
   dr(1, 'carla-leon', 'Dra.', 'Carla León López', 'Carla León', 'Cirujana dentista · Práctica en odontología estética', ['odontologia-estetica'], 'martinica'),
   dr(2, 'ana-guevara', 'Dra.', 'Ana Guevara Vázquez', 'Ana Guevara', 'Cirujana dentista · Práctica en odontología estética', ['odontologia-estetica'], 'panorama'),
   dr(3, 'alejandro-ito', 'Dr.', 'Alejandro Ito Tsuchiya', 'Alejandro Ito', 'Cirujano dentista · Práctica en prótesis e implantología', ['protesis-e-implantologia']),
   dr(8, 'liliana-salome', 'Dra.', 'Liliana Salomé Díaz', 'Liliana Salomé', 'Prótesis maxilofacial', ['protesis-maxilofacial']),
-  dr(14, 'edgar-zavala', 'Dr.', 'Edgar Zavala Alvarado', 'Edgar Zavala', 'Cirugía maxilofacial', ['cirugia-maxilofacial']),
-  dr(13, 'alberto-flores', 'Dr.', 'Alberto Flores Longoria', 'Alberto Flores Longoria', 'Cirugía maxilofacial', ['cirugia-maxilofacial']),
+  dr(14, 'edgar-zavala', 'Dr.', 'Edgar Zavala Alvarado', 'Edgar Zavala', 'Cirugía maxilofacial', ['cirugia-maxilofacial', 'protesis-e-implantologia']),
+  dr(13, 'alberto-flores', 'Dr.', 'Alberto Flores Longoria', 'Alberto Flores Longoria', 'Cirugía maxilofacial', ['cirugia-maxilofacial', 'protesis-maxilofacial']),
   dr(7, 'fernando-tenorio', 'Dr.', 'Fernando Tenorio Rocha', 'Fernando Tenorio', 'Patología bucal', ['patologia-bucal']),
   dr(15, 'christian-sepulveda', 'Dr.', 'Christian Sepúlveda Herrera', 'Christián Sepúlveda', 'Médico anestesiólogo', ['anestesiologia']),
   dr(10, 'mariana-carrillo', 'Dra.', 'Mariana Carrillo Hernández', 'Mariana Carrillo', 'Ortodoncia', ['ortodoncia']),

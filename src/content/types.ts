@@ -77,7 +77,9 @@ export type Doctor = {
   featured: boolean;
   bio: string | null;
   license: string | null; // cédula profesional
+  licenseInstitution: string | null; // institution that issued that degree (health advertising law asks for both)
   specialtyLicense: string | null; // cédula de especialidad
+  specialtyInstitution: string | null;
   stripOrder: number; // position on the official team template (home page)
 };
 

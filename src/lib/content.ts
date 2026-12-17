@@ -61,7 +61,7 @@ const CONTENT_QUERY = defineQuery(`{
   "doctors": *[_type == "doctor"] | order(order asc){
     "slug": slug.current, title, name, shortName, specialtyLabel,
     "specialties": coalesce(specialties[]->slug.current, []), "branch": branch->slug.current,
-    ${img('photo')}, "featured": coalesce(featured, false), bio, license, specialtyLicense, stripOrder
+    ${img('photo')}, "featured": coalesce(featured, false), bio, license, licenseInstitution, specialtyLicense, specialtyInstitution, stripOrder
   },
   "insurers": *[_type == "insurer"] | order(order asc){ name, ${img('logo')} },
   "faqs": *[_type == "faq"] | order(order asc){ question, answer },
@@ -131,7 +131,7 @@ async function fetchFromSanity(): Promise<SiteContent | null> {
     branches: data.branches
       .filter((b) => b.slug && hasImage(b.photo))
       .map((b) => ({ ...b, streetAddress: b.streetAddress ?? '', postalCode: b.postalCode ?? '', mapUrl: orNull(b.mapUrl), mapName: b.mapName ?? '', phone: orNull(b.phone), note: b.note ?? '', sanitaryName: orNull(b.sanitaryName), sanitaryInstitution: orNull(b.sanitaryInstitution), sanitaryLicense: orNull(b.sanitaryLicense), cofeprisCode: orNull(b.cofeprisCode) })),
-    doctors: data.doctors.filter((d) => d.slug && hasImage(d.photo)).map((d) => ({ ...d, branch: orNull(d.branch), bio: orNull(d.bio), license: orNull(d.license), specialtyLicense: orNull(d.specialtyLicense) })),
+    doctors: data.doctors.filter((d) => d.slug && hasImage(d.photo)).map((d) => ({ ...d, branch: orNull(d.branch), bio: orNull(d.bio), license: orNull(d.license), licenseInstitution: orNull(d.licenseInstitution), specialtyLicense: orNull(d.specialtyLicense), specialtyInstitution: orNull(d.specialtyInstitution) })),
     insurers: data.insurers.filter((i) => hasImage(i.logo)),
     faqs: data.faqs,
     homeSpecialties: homeSpecialties?.filter(Boolean) ?? localContent.homeSpecialties,
