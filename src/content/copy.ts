@@ -114,7 +114,7 @@ export const localCopy: SiteCopy = {
   formError: 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.',
 
   privacyTitle: 'Aviso de privacidad',
-  privacyUpdated: 'Última actualización: noviembre de 2026',
+  privacyUpdated: 'Última actualización: diciembre de 2026',
   privacyText: `## Responsable
 {responsable}, con domicilio en {domicilio} (en adelante, "Diente8"), es responsable del tratamiento de los datos personales que nos proporcionas a través de este sitio web, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.
 
